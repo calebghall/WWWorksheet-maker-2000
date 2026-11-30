@@ -4,7 +4,7 @@ const html=fs.readFileSync(path.join(__dirname,'..','WWWorksheet-maker-2000.html
 const js=html.split('<script>')[1].split('</script>')[0].split('/*==DOM==*/')[0];
 const ctx={Math,console,globalThis:null};ctx.globalThis=ctx;vm.createContext(ctx);vm.runInContext(js,ctx);
 const SP=ctx.__SP,bad=[];let n=0;
-const EXT=['bond','eqn','equal','prop','rel','more','sub10','mul10','tens','cfwd','mcomp','f100','fact','perim','wadd','wlen','wmul','wcmp','wstep','west','rnd3'];
+const EXT=['bond','bond3','eqn','equal','prop','rel','more','sub10','mul10','tens','cfwd','mcomp','f100','fact','perim','wadd','wlen','wmul','wcmp','wstep','west','rnd3'];
 const num=s=>Number(String(s).replace(/,/g,''));
 const val=t=>t.map(s=>typeof s==='object'?s.u:s).join('');
 /* evaluate one "lhs = rhs" string (also "a + b = c, " forms); every "=" chain must hold */
@@ -18,8 +18,9 @@ const isPrime=k=>{if(k<2)return false;for(let i=2;i*i<=k;i++)if(k%i===0)return f
 function check(p,tag,L){
   n++;const e=m=>bad.push(`${tag} L${L} ${p.type}: ${m} ${JSON.stringify(p).slice(0,140)}`);
   if(!p.sig||!(p.ew>0)||!(p.eh>0)||!p.prompt)e('shape');
-  if(p.tok&&['bond','eqn','equal','prop','rel','sub10','mul10'].includes(p.type)){ if(!holds(val(p.tok)))e('tok equation '+val(p.tok)); if(p.tok2&&!holds(val(p.tok2)))e('tok2 '+val(p.tok2)); }
+  if(p.tok&&['bond','bond3','eqn','equal','prop','rel','sub10','mul10'].includes(p.type)){ if(!holds(val(p.tok)))e('tok equation '+val(p.tok)); if(p.tok2&&!holds(val(p.tok2)))e('tok2 '+val(p.tok2)); }
   switch(p.type){
+  case 'bond3':{const v=val(p.tok),m=v.match(/\d+/g).map(Number);if(m.length<4||m.length>5||m.slice(0,-1).some(x=>x<1))e('addends');if(L===1&&p.tok.findIndex(s=>typeof s==='object')!==p.tok.length-2)e('L1 unknown last');if(L<3&&m.length!==4)e('count');break;}
   case 'bond':{const v=val(p.tok);if(L===1){const m=v.match(/\d+/g).map(Number);if(Math.max(...m)>10)e('over 10');}
     if(L===2&&!/10/.test(v))e('make ten');if(L===3){const m=v.match(/\d+/g).map(Number);if(Math.max(...m)>19||!/10/.test(v))e('teen');}break;}
   case 'eqn':{const m=val(p.tok).match(/\d+/g).map(Number);if(L===1&&Math.max(...m)>20)e('>20');if(L===2&&Math.max(...m)>99)e('>99');if(L===3&&(!/[×÷]/.test(val(p.tok))||Math.max(...m)>100))e('mul range');

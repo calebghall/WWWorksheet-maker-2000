@@ -2,8 +2,8 @@
 
 Source: Texas Essential Knowledge and Skills for Mathematics (2012), imported from the Common Standards Project. 242 standards.
 
-- Supported: 209
-- Partial: 33
+- Supported: 210
+- Partial: 32
 - Gap: 0
 
 Supported and Partial standards build a worksheet from the Texas standard panel of the worksheet maker (standards/tx.crosswalk.json maps each standard to its presets). Partial rows list what differs from the standard. Gaps by grade: none.
@@ -53,7 +53,7 @@ Supported and Partial standards build a worksheet from the Texas standard panel 
 | 1.2G | represent the comparison of two numbers to 100 using the symbols >, <, or = | Supported | Number Sense: Compare numbers. |
 | 1.3A | use concrete and pictorial models to determine the sum of a multiple of 10 and a one-digit number in... | Supported | Addition and Subtraction: Add a two-digit and a one-digit number. |
 | 1.3B | use objects and pictorial models to solve word problems involving joining, separating, and comparing sets... | Supported | Number Sense: Add and subtract word problems within 20. |
-| 1.3C | compose 10 with two or more addends with and without concrete objects | Partial | Operations and Algebraic Thinking and Addition and Subtraction: Make ten and Add three numbers. Makes ten with two addends; three or more addends are not asked. |
+| 1.3C | compose 10 with two or more addends with and without concrete objects | Supported | Operations and Algebraic Thinking and Addition and Subtraction: Make ten and Make ten with three or more addends and Add three numbers. |
 | 1.3D | apply basic fact strategies to add and subtract within 20, including making 10 and decomposing a number... | Supported | Operations and Algebraic Thinking and Addition and Subtraction: Make ten and Addition and subtraction fluency within 20. |
 | 1.3E | explain strategies used to solve addition and subtraction problems up to 20 using spoken words, objects,... | Supported | Operations and Algebraic Thinking: Properties of addition and Make ten. |
 | 1.3F | generate and solve problem situations when given a number sentence involving addition or subtraction of... | Supported | Number Sense and Operations and Algebraic Thinking: Add and subtract word problems within 20 and Write a story for a number sentence within 20. |

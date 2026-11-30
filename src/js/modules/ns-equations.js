@@ -9,6 +9,18 @@ function nsxBond(rng, L) {
   const n = ri(rng, 11, 19); return tokProb('bond', 'Write the missing number:', rng() < 0.5 ? [`${n} = 10 + `, U(n - 10)] : ['10 + ', U(n - 10), ` = ${n}`]);
 }
 
+/*: make ten with three or four addends. L1 three addends, the unknown last; L2 three addends, unknown in any place; L3 three or four addends. */
+function nsxBond3(rng, L) {
+  const k = L === 3 && rng() < 0.5 ? 4 : 3, parts = [];
+  let left = 10;
+  for (let i = 0; i < k - 1; i++) { const a = ri(rng, 1, left - (k - 1 - i)); parts.push(a); left -= a; }
+  parts.push(left);
+  const u = L === 1 ? k - 1 : ri(rng, 0, k - 1), tok = [];
+  parts.forEach((v, i) => { if (i) tok.push(' + '); tok.push(i === u ? U(v) : String(v)); });
+  tok.push(' = 10');
+  return tokProb('bond3', 'Write the missing number. The addends make 10.', tok);
+}
+
 /*: unknown in any position. L1 add/sub within 20, L2 within 100, L3 multiply and divide within 100. */
 function nsxEqn(rng, L) {
   let a, b, c, op;
@@ -271,6 +283,7 @@ const nsParsumHtml = (p, key) => `<div class="wt">${esc(p.text)}</div><div>${opt
 
 defTypes("ns", "Equations, properties and facts", [
   { id: "bond", label: "Number bonds", blurb: "Decompose to 10, make ten, teen numbers as ten and ones.", on: false, gen: nsxBond, html: nsBondHtml },
+  { id: "bond3", label: "Make ten with three or more addends", blurb: "Three or four addends that make 10, one missing.", on: false, gen: nsxBond3, html: nsBondHtml },
   { id: "bondp", label: "Number bonds with pictures", blurb: "Two-color counters and ten-frames.", on: false, gen: nsxBondp, html: nsBondpHtml },
   { id: "eqn", label: "Unknown in an equation", blurb: "Find the missing number in any position.", on: false, gen: nsxEqn, html: nsEqnHtml },
   { id: "equal", label: "Equal sign", blurb: "True or false equations and balancing both sides.", on: false, gen: nsxEqual, html: nsEqualHtml },

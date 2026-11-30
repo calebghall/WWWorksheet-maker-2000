@@ -10,7 +10,7 @@ Handoff note. Status numbers are generated: `notes/standards-coverage.md` is the
   |---|---|---|---|---|
   | Tennessee (`tn`) | 153 | 153 | 0 | 0 |
   | Kentucky (`ky`) | 149 | 141 | 8 | 0 |
-  | Texas (`tx`, TEKS Mathematics, K-5, imported from CSP) | 242 | 209 | 33 | 0 |
+  | Texas (`tx`, TEKS Mathematics, K-5, imported from CSP) | 242 | 210 | 32 | 0 |
 
 - Texas work done: all gap rows closed. Added a Texas personal financial literacy module (`ns-finance.js`, 25 types in the Time and Money module, including written formats: sorting, a budget table, sentence completion), larger number ranges (`ns-range.js`), frequency tables and stem-and-leaf plots (`vis-tables.js`), the generate-instead-of-read types (`ns-generate.js`, `vis-generate.js`), solids (`vis-solids.js`), and fraction and decimal models (`vis-models.js`). Every new type is off by default.
 - Legal pages are in: `PRIVACY.md`, `ACKNOWLEDGEMENTS.md`, and in-page dialogs (`src/html/legal.html`, footer links in `src/html/tail.html`, handlers in `src/js/core/ui.js`).
@@ -19,7 +19,7 @@ Handoff note. Status numbers are generated: `notes/standards-coverage.md` is the
 
 ## Remaining work
 
-### 1. Texas Partial rows (33)
+### 1. Texas Partial rows (32)
 
 Each cluster below is one small patch: new type or new level, presets, crosswalk rows to Supported, test, clip check.
 
@@ -29,7 +29,7 @@ Each cluster below is one small patch: new type or new level, presets, crosswalk
 | Numerals and place value extensions | K.2H, 1.2B, 1.2C, 1.2F, 2.2A, 3.2C, 3.4I | Numerals to 20; hundreds, tens and ones in more than one way to 120; expanded form to 120; ordering on an open number line; numbers above 999 written in more than one way; rounding to 1,000 and 10,000 with a description of where a number lies; divisibility rules. |
 | Multi-step and compatible numbers | 2.4C, 3.5A, 3.4B, 4.4G, 5.3A | Multi-step stories within 1,000, stories to 1,000, compatible-number estimation, estimating with decimals and every operation. |
 | Collecting data | K.8A, K.8B, 1.8A, 2.10D | Collect and sort data, graphs made from real objects, predictions from a graph. These ask for classroom activity; a worksheet can only prepare or record it. |
-| Single-feature gaps | 1.3C, 1.5B, 4.5B, 4.9B, 5.9A | Three or more addends making ten; total of a set by skip counting; input-output tables; decimal data in frequency tables and stem-and-leaf plots. |
+| Single-feature gaps | 1.5B, 4.5B, 4.9B, 5.9A | Total of a set by skip counting; input-output tables; decimal data in frequency tables and stem-and-leaf plots. |
 | Written explanation | 2.11B, 3.9A, 3.9B, 3.9D, 3.9E, 4.10C, 4.10D, 4.10E, 5.10D, 5.10E | The standard asks students to explain or describe in words. A worksheet generator checks recall through the word-bank sentence completion; free writing cannot be generated. Likely stays Partial. |
 
 ### 2. Kentucky Partial rows (8)
@@ -80,5 +80,6 @@ Done 2026-11-29: `tests/logic-frameworks.js` (import validation, run by `run_tes
 - Phase 6 step 1 frameworks: Tennessee moved to `standards/tn.json`, per-framework crosswalks, annotations, coverage, state picker, content-hashed payload files. Kentucky and Texas added. `notes/phase-6-design.md` records the design; `notes/csp-import-report.md` records the first imports.
 - Standards panel: multi-select, full standard text, "all standards" with one section per standard.
 - `notes/next-modules.md` (the original module wish list) is removed: every item shipped.
+- 2026-11-30: `ns.bond3` (make ten with three or four addends) added and `1.3C` is Supported; the "all types" golden entries for `oa` were updated.
 - 2026-11-29: `ns.convs` (convert a smaller unit to a larger one) added and `4.8B` is Supported. Adding a type changes the "all types" sheets of its module (`alltypes|ns|*` and `alltypes|meas|*` in `golden-sets.json` were updated); per-type sheets and presets are unchanged.
 - 2026-11-29: documentation corrected (stale CLAUDE.md references, roadmap items already done, phase-6 and CSP notes marked as history), Kentucky range rows closed, data pipeline tools and tests added.

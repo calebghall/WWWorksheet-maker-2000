@@ -238,10 +238,10 @@
   "1.3C": {
    "to": [
     "oa.make-ten",
+    "oa.make-ten-three-addends",
     "addsub.add-three-numbers"
    ],
-   "status": "partial",
-   "note": "Makes ten with two addends; three or more addends are not asked."
+   "status": "supported"
   },
   "1.3D": {
    "to": [

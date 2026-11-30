@@ -21,6 +21,7 @@ const STANDARDS = [
   { id: 'addsub.add-subtract-within-10', t: 'Add and subtract within 10', m: 'addsub', as: AS(1, 1, { format: 'horizontal', cap: 10 }) },
   { id: 'oa.decompose-numbers-10', t: 'Decompose numbers to 10', m: 'oa', oa: { types: ['ns.bond', 'ns.bondp'], level: 1 } },
   { id: 'oa.make-ten', t: 'Make ten', m: 'oa', oa: { types: ['ns.bond', 'ns.bondp'], level: 2 } },
+  { id: 'oa.make-ten-three-addends', t: 'Make ten with three or more addends', m: 'oa', oa: { types: ['ns.bond3'], level: 2 } },
   { id: 'addsub.addition-subtraction-fluency-within-10', t: 'Addition and subtraction fluency within 10', m: 'addsub', as: AS(1, 1, { format: 'horizontal', cap: 10 }) },
   { id: 'oa.compose-decompose-11-19', t: 'Compose and decompose 11 to 19', m: 'oa', oa: { types: ['ns.bond', 'ns.bondp'], level: 3 } },
   { id: 'meas.compare-length-height-weight', t: 'Compare length, height and weight', m: 'meas', meas: { types: ['vis.cmpm', 'vis.mattr'], level: 2 } },

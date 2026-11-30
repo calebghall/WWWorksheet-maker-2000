@@ -84,6 +84,7 @@ const TYPE_HOME = {
   "ns.mword": ["ns", "Word problems"],
   "ns.bond": ["oa", "Bonds, equations and properties"],
   "ns.bondp": ["oa", "Bonds, equations and properties"],
+  "ns.bond3": ["oa", "Bonds, equations and properties"],
   "ns.eqn": ["oa", "Bonds, equations and properties"],
   "ns.equal": ["oa", "Bonds, equations and properties"],
   "ns.prop": ["oa", "Bonds, equations and properties"],
