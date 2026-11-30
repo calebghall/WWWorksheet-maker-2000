@@ -1,6 +1,6 @@
 # Roadmap
 
-Handoff note. Status numbers are generated: `notes/standards-coverage.md` is the source of truth (run `node tests/coverage.js`). Last updated 2026-11-25.
+Handoff note. Status numbers are generated: `notes/standards-coverage.md` is the source of truth (run `node tests/coverage.js`). Last updated 2026-11-29.
 
 ## Where things stand
 
@@ -9,12 +9,13 @@ Handoff note. Status numbers are generated: `notes/standards-coverage.md` is the
   | Framework | Standards | Supported | Partial | Gap |
   |---|---|---|---|---|
   | Tennessee (`tn`) | 153 | 153 | 0 | 0 |
-  | Kentucky (`ky`) | 149 | 138 | 11 | 0 |
+  | Kentucky (`ky`) | 149 | 141 | 8 | 0 |
   | Texas (`tx`, TEKS Mathematics, K-5, imported from CSP) | 242 | 208 | 34 | 0 |
 
 - Texas work done: all gap rows closed. Added a Texas personal financial literacy module (`ns-finance.js`, 25 types in the Time and Money module, including written formats: sorting, a budget table, sentence completion), larger number ranges (`ns-range.js`), frequency tables and stem-and-leaf plots (`vis-tables.js`), the generate-instead-of-read types (`ns-generate.js`, `vis-generate.js`), solids (`vis-solids.js`), and fraction and decimal models (`vis-models.js`). Every new type is off by default.
 - Legal pages are in: `PRIVACY.md`, `ACKNOWLEDGEMENTS.md`, and in-page dialogs (`src/html/legal.html`, footer links in `src/html/tail.html`, handlers in `src/js/core/ui.js`).
 - Phases 0 to 6 step 1 of the earlier plan are done (see History).
+- 2026-11-29: Kentucky range rows closed (`KY.K.CC.1` count back from 30, `KY.K.OA.5` fluency within 5, `KY.5.NBT.5` four digits by two digits: three presets, `within 5` added to the add/subtract range). Import validation test, re-import diff tool, CSP fetch tool and a size budget added (see Data pipeline). Markup in imported Kentucky text is flattened for the panel.
 
 ## Remaining work
 
@@ -31,25 +32,26 @@ Each cluster below is one small patch: new type or new level, presets, crosswalk
 | Single-feature gaps | 1.3C, 1.5B, 4.5B, 4.8B, 4.9B, 5.9A | Three or more addends making ten; total of a set by skip counting; input-output tables; smaller-to-larger unit conversion; decimal data in frequency tables and stem-and-leaf plots. |
 | Written explanation | 2.11B, 3.9A, 3.9B, 3.9D, 3.9E, 4.10C, 4.10D, 4.10E, 5.10D, 5.10E | The standard asks students to explain or describe in words. A worksheet generator checks recall through the word-bank sentence completion; free writing cannot be generated. Likely stays Partial. |
 
-### 2. Kentucky Partial rows (11)
+### 2. Kentucky Partial rows (8)
 
-See `notes/coverage/ky.md`. Several share their need with the Texas clusters above.
+See `notes/coverage/ky.md`. Six are the data-collection pattern shared with the Texas clusters above (`KY.1.MD.4`, `KY.2.MD.9`, `KY.3.MD.3`, `KY.3.MD.4`, `KY.4.MD.4`, `KY.5.MD.2`: the graph is generated from given data; posing a question and gathering data are not). The other two: `KY.2.NBT.9` (explaining a strategy) and `KY.2.MD.8` (word problems with $ and cent symbols are not separate types). Expect them to stay Partial unless the $ and cent types are added.
 
 ### 3. Data pipeline
 
-- Standalone import-validation test (required fields, duplicate codes, empty text, grade range K-5) over `standards/*.json`.
-- Re-import diff keyed on CSP GUID, printed before committing a refresh.
-- `tools/fetch_csp.py` (or documented curl steps) for fetching standard sets. The CSP key lives only in an environment variable on the maintainer's machine and is never committed.
-- Add the next states by data: import, crosswalk, coverage note. Record each state's quirks in its coverage note.
+Done 2026-11-29: `tests/logic-frameworks.js` (import validation, run by `run_tests.sh` and CI), `tools/diff_import.py` (re-import diff keyed on GUID), `tools/fetch_csp.py` (fetch and list CSP sets; key from `CSP_API_KEY`). The fetch tool was written from the API description and has not been run against the live service: run `fetch_csp.py jurisdictions` and `list` once and fix anything that differs. Tool usage is in `CLAUDE.md` (Tools).
+
+- Add the next states by data: fetch, import, crosswalk, coverage note. Record each state's quirks in its coverage note. Check how the new framework's text is formatted (Kentucky text carried HTML lists; Texas expectations are sentence fragments).
+- Settings from a code (`notes/phase-6-design.md` section 6): share code `v1.<base64url(deflate(JSON))>`, link `#s=...`, optional QR code. Not started.
 
 ### 4. Quality
 
 - Teacher review of the financial literacy wording and the story prompts (`ns.story`, `ns.gen1`). Wording was judged by reading only.
 - Spot check range-dependent Supported rows (2.7B, 5.3G) against the generated limits.
 - Self-host the three font families to drop the Google Fonts disclosure in `PRIVACY.md`. Verify the licence statements in `ACKNOWLEDGEMENTS.md` (the licences listed there were not checked against the font files).
-- Housekeeping from the old plan, still open: a `.devcontainer` that installs Playwright and Chromium so `tests/clip.py` runs in a new Codespace; replace remaining hard-coded "Tennessee" strings (`src/html/panel-top.html`) with the framework constant.
+- CI runs the `logic-*.js` checks and `site-check.js`; the browser checks (`clip.py`, `*_ui.py`) run only locally or in a Codespace (`.devcontainer`). Decide whether to install Playwright in the workflow.
+- `PRIVACY.md` is tracked as `privacy.md` (lowercase), so the README link breaks on GitHub; rename it with two `git mv` steps (a case-only rename needs a temporary name on Windows).
 - Layout engine review (old 5.2g): time-boxed note on spacing and uniform-grid page counts for long sections ("all standards for a grade" runs about 18 pages for grade 3).
-- Size budget: set a limit for the built page (about 926 KB now) and for each state file, and fail the site-build test when exceeded.
+- Size budget is set (`BUDGET` in `tests/site-check.js`: site page 860 KB, single-file page 1,020 KB, each state file 150 KB; the Texas file is 117 KB). Texas is the largest framework file; a state file over budget means shipping fewer fields per row or splitting the full text.
 
 ## Working agreements
 
@@ -78,3 +80,4 @@ See `notes/coverage/ky.md`. Several share their need with the Texas clusters abo
 - Phase 6 step 1 frameworks: Tennessee moved to `standards/tn.json`, per-framework crosswalks, annotations, coverage, state picker, content-hashed payload files. Kentucky and Texas added. `notes/phase-6-design.md` records the design; `notes/csp-import-report.md` records the first imports.
 - Standards panel: multi-select, full standard text, "all standards" with one section per standard.
 - `notes/next-modules.md` (the original module wish list) is removed: every item shipped.
+- 2026-11-29: documentation corrected (stale CLAUDE.md references, roadmap items already done, phase-6 and CSP notes marked as history), Kentucky range rows closed, data pipeline tools and tests added.

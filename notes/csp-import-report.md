@@ -1,5 +1,7 @@
 # CSP import report (2026-11-17)
 
+Status 2026-11-29: historical record of the first imports. The Tennessee findings below are resolved: `standards/tn.json` holds the 153 CSP rows including `2.NBT.A.3`, `K.CC.C.7` and `K.CC.C.8` (all now Supported), no row starts with a leaked heading fragment, and `2.MD.D.9` reads "horizontal". Kentucky text with HTML lists is flattened for the panel in `tools/build_fw.py` (`plain`) and `tests/logic-frameworks.js` fails if markup reaches the payload. Texas was imported later (`standards/tx.json`, 242 rows).
+
 Sources: TN `D21321918` (Tennessee Academic Standards: Mathematics K-4th Year, valid 2023, Published, license field empty, rights holder D2L Corporation). KY `D21015096` (Kentucky Academic Standards: Mathematics, valid 2019, Published, CC BY 3.0 US, rights holder D2L Corporation). Older documents (TN 2010, 2016; KY 2010) are Deprecated and were not imported.
 
 ## Tennessee: CSP vs tests/standards.json

@@ -1,7 +1,6 @@
 # Phase 6 design: frameworks, crosswalks and canonical presets
 
-Status: proposal for review. Written 2026-11-17, after the Tennessee move to `standards/tn.json` (commit following `b53fa5f`).
-The roadmap requires this note before Phase 6 work starts.
+Status: historical design record, written 2026-11-17 as a proposal. Steps 1 and 2 are built and Texas was added as the third framework. Numbers below (150 presets, Kentucky 135 supported and 3 gaps, the three Tennessee gap rows) describe that day; current counts are in `notes/standards-coverage.md` and the roadmap. Section 6 (settings from a code) is still open.
 
 ## 1. What exists
 
