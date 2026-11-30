@@ -44,7 +44,7 @@ Printable elementary-math worksheet generator with answer keys. Output is one se
 - Line endings are LF (`.gitattributes`). A Windows checkout with `core.autocrlf=true` produces CRLF files that `tests/run_tests.sh` cannot run under bash.
 
 ## Other folders
-`assets/coins/` (the 256 px coin JPGs, served on the site), `tools/` (coin image generator), `tests/` (all checks, `standards.json` source data), `notes/` (`worksheet-maker-2000.md` feature list, `generators.md`, `standards-coverage.md` and `coverage/<fw>.md`, `next-modules.md`); `standards/` (per framework `<fw>.json` import, `<fw>.annotations.json`, `<fw>.crosswalk.json` standard to preset ids; `standards/dist/` is generated), `.github/workflows/pages.yml` (deploy).
+`assets/coins/` (the 256 px coin JPGs, served on the site), `tools/` (coin image generator), `tests/` (all checks, `standards.json` source data), `notes/` (`worksheet-maker-2000.md` feature list, `generators.md`, `standards-coverage.md` and `coverage/<fw>.md`, `roadmap.md` handoff and next work); `standards/` (per framework `<fw>.json` import, `<fw>.annotations.json`, `<fw>.crosswalk.json` standard to preset ids; `standards/dist/` is generated), `.github/workflows/pages.yml` (deploy).
 
 ## Module contract
 `REG.<id> = { name, counts, n0, [on0:false], plan(st, n, seed) }`.

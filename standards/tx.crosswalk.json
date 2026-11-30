@@ -81,10 +81,10 @@
   },
   "K.6A": {
    "to": [
-    "geom.name-shapes-in-any-orientation-size"
+    "geom.name-shapes-in-any-orientation-size",
+    "geom.squares-are-rectangles"
    ],
-   "status": "partial",
-   "note": "Names shapes; squares as special rectangles is not asked."
+   "status": "supported"
   },
   "K.6B": {
    "to": [
@@ -351,10 +351,10 @@
   },
   "1.6E": {
    "to": [
-    "geom.flat-shapes-solids"
+    "geom.flat-shapes-solids",
+    "geom.describe-solids-faces"
    ],
-   "status": "partial",
-   "note": "Tells flat shapes from solids; describing the attributes of each solid is not asked."
+   "status": "supported"
   },
   "1.6F": {
    "to": [
@@ -493,10 +493,11 @@
   },
   "2.3A": {
    "to": [
-    "frac.equal-shares"
+    "frac.equal-shares",
+    "frac.eighths-name-shade",
+    "frac.compare-shares-eighths"
    ],
-   "status": "partial",
-   "note": "Halves, thirds and fourths are generated; eighths are not."
+   "status": "supported"
   },
   "2.3B": {
    "to": [
@@ -513,10 +514,10 @@
   },
   "2.3D": {
    "to": [
-    "frac.halves-fourths"
+    "frac.halves-fourths",
+    "frac.compare-shares-eighths"
    ],
-   "status": "partial",
-   "note": "Halves and fourths are generated; eighths are not."
+   "status": "supported"
   },
   "2.4A": {
    "to": [
@@ -599,10 +600,10 @@
   },
   "2.8B": {
    "to": [
-    "geom.compare-flat-shapes-solids"
+    "geom.compare-flat-shapes-solids",
+    "geom.sort-solids-by-attributes"
    ],
-   "status": "partial",
-   "note": "Compares flat shapes and solids; sorting solids by their attributes is not generated."
+   "status": "supported"
   },
   "2.8C": {
    "to": [
@@ -613,10 +614,11 @@
   },
   "2.8D": {
    "to": [
-    "geom.shapes-that-make-figure"
+    "geom.shapes-that-make-figure",
+    "geom.solids-in-a-stack",
+    "geom.name-solids-in-a-stack"
    ],
-   "status": "partial",
-   "note": "Composes two-dimensional shapes; composing three-dimensional solids is not generated."
+   "status": "supported"
   },
   "2.8E": {
    "to": [
@@ -791,10 +793,12 @@
   },
   "3.3E": {
    "to": [
-    "frac.equal-shares"
+    "frac.equal-shares",
+    "frac.share-one-whole",
+    "frac.share-whole-or-set",
+    "frac.share-a-set"
    ],
-   "status": "partial",
-   "note": "Equal shares are drawn and named; sharing problems with fraction answers are not generated."
+   "status": "supported"
   },
   "3.3F": {
    "to": [
@@ -920,10 +924,11 @@
   },
   "3.6A": {
    "to": [
-    "geom.compare-flat-shapes-solids"
+    "geom.compare-flat-shapes-solids",
+    "geom.name-solids-from-clues",
+    "geom.sort-solids-by-attributes"
    ],
-   "status": "partial",
-   "note": "Compares flat shapes and solids; classifying cones, cylinders and prisms by attributes is not generated."
+   "status": "supported"
   },
   "3.6B": {
    "to": [
@@ -1074,10 +1079,12 @@
   "4.2E": {
    "to": [
     "frac.fractions-decimals",
-    "multi.read-write-compare-decimals"
+    "multi.read-write-compare-decimals",
+    "frac.decimal-models-tenths",
+    "frac.decimal-models-hundredths",
+    "frac.decimals-and-money-models"
    ],
-   "status": "partial",
-   "note": "Decimals are shown as numerals and on number lines; concrete and money models are not generated."
+   "status": "supported"
   },
   "4.2F": {
    "to": [
@@ -1387,10 +1394,12 @@
   },
   "5.3D": {
    "to": [
-    "multi.add-subtract-multiply-divide-decimals"
+    "multi.add-subtract-multiply-divide-decimals",
+    "frac.decimal-operations-models",
+    "frac.decimal-area-model",
+    "frac.decimal-area-model-shade"
    ],
-   "status": "partial",
-   "note": "Decimal products and quotients are generated as computation; objects, pictorial models and area models are not."
+   "status": "supported"
   },
   "5.3E": {
    "to": [
@@ -1400,10 +1409,12 @@
   },
   "5.3F": {
    "to": [
-    "multi.add-subtract-multiply-divide-decimals"
+    "multi.add-subtract-multiply-divide-decimals",
+    "frac.decimal-operations-models",
+    "frac.decimal-area-model",
+    "frac.decimal-area-model-shade"
    ],
-   "status": "partial",
-   "note": "Decimal products and quotients are generated as computation; objects, pictorial models and area models are not."
+   "status": "supported"
   },
   "5.3G": {
    "to": [

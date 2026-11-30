@@ -241,7 +241,24 @@ const STANDARDS = [
   { id: 'num.open-number-line-to-1000', t: 'Open number lines to 1,200', m: 'num', num: { types: ['vis.openline'], level: 3 } },
   { id: 'oa.write-story-within-20', t: 'Write a story for a number sentence within 20', m: 'oa', oa: { types: ['ns.story'], level: 1 } },
   { id: 'oa.write-story-within-100', t: 'Write a story for a number sentence within 100', m: 'oa', oa: { types: ['ns.story'], level: 2 } },
-  { id: 'oa.write-story-within-1000', t: 'Write a story for a number sentence within 1,000', m: 'oa', oa: { types: ['ns.story'], level: 3 } }
+  { id: 'oa.write-story-within-1000', t: 'Write a story for a number sentence within 1,000', m: 'oa', oa: { types: ['ns.story'], level: 3 } },
+  { id: 'geom.describe-solids-faces', t: 'Describe solids: faces and curved surfaces', m: 'geom', geom: { types: ['vis.solidattr'], level: 1 } },
+  { id: 'geom.sort-solids-by-attributes', t: 'Pick the solid that fits a rule', m: 'geom', geom: { types: ['vis.solidattr'], level: 2 } },
+  { id: 'geom.name-solids-from-clues', t: 'Name a solid from clues', m: 'geom', geom: { types: ['vis.solidattr'], level: 3 } },
+  { id: 'geom.solids-in-a-stack', t: 'Solids stacked together', m: 'geom', geom: { types: ['vis.solidstack'], level: 2 } },
+  { id: 'geom.name-solids-in-a-stack', t: 'Name the solids in a stack', m: 'geom', geom: { types: ['vis.solidstack'], level: 3 } },
+  { id: 'geom.squares-are-rectangles', t: 'Squares are rectangles', m: 'geom', geom: { types: ['vis.sqrect'], level: 2 } },
+  { id: 'frac.eighths-name-shade', t: 'Halves, fourths and eighths', m: 'frac', frac: { types: ['vis.eighths'], level: 1 } },
+  { id: 'frac.compare-shares-eighths', t: 'Compare the size of shares, with eighths', m: 'frac', frac: { types: ['vis.eighths'], level: 2 } },
+  { id: 'frac.share-one-whole', t: 'Share one whole equally', m: 'frac', frac: { types: ['vis.fshare'], level: 1 } },
+  { id: 'frac.share-whole-or-set', t: 'Share a whole or a set equally', m: 'frac', frac: { types: ['vis.fshare'], level: 2 } },
+  { id: 'frac.share-a-set', t: 'Share a set equally', m: 'frac', frac: { types: ['vis.fshare'], level: 3 } },
+  { id: 'frac.decimal-models-tenths', t: 'Tenths on a strip', m: 'frac', frac: { types: ['vis.decmodel'], level: 1 } },
+  { id: 'frac.decimal-models-hundredths', t: 'Hundredths on a grid', m: 'frac', frac: { types: ['vis.decmodel'], level: 2 } },
+  { id: 'frac.decimals-and-money-models', t: 'Decimals and money from models', m: 'frac', frac: { types: ['vis.decmodel'], level: 3 } },
+  { id: 'frac.decimal-operations-models', t: 'Multiply and divide decimals with strips and groups', m: 'frac', frac: { types: ['vis.decops'], level: 1 } },
+  { id: 'frac.decimal-area-model', t: 'Multiply decimals with an area model', m: 'frac', frac: { types: ['vis.decops'], level: 2 } },
+  { id: 'frac.decimal-area-model-shade', t: 'Shade an area model, then multiply', m: 'frac', frac: { types: ['vis.decops'], level: 3 } }
 ];
 const STD_BY_ID = {}; STANDARDS.forEach(s => { STD_BY_ID[s.id] = s; });
 /* Framework data is in STD_FW (framework.js); fw defaults to the default framework. A framework that is not loaded yet has no rows. */

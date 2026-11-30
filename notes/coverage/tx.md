@@ -2,8 +2,8 @@
 
 Source: Texas Essential Knowledge and Skills for Mathematics (2012), imported from the Common Standards Project. 242 standards.
 
-- Supported: 197
-- Partial: 45
+- Supported: 208
+- Partial: 34
 - Gap: 0
 
 Supported and Partial standards build a worksheet from the Texas standard panel of the worksheet maker (standards/tx.crosswalk.json maps each standard to its presets). Partial rows list what differs from the standard. Gaps by grade: none.
@@ -24,7 +24,7 @@ Supported and Partial standards build a worksheet from the Texas standard panel 
 | K.3A | model the action of joining to represent addition and the action of separating to represent subtraction | Supported | Number Sense: Show addition and subtraction with pictures. |
 | K.3B | solve word problems using objects and drawings to find sums up to 10 and differences within 10 | Supported | Number Sense and Addition and Subtraction: Add and subtract word problems within 20 and Add and subtract within 10. |
 | K.3C | explain the strategies used to solve problems involving adding and subtracting within 10 using spoken... | Supported | Addition and Subtraction: Add and subtract within 10. |
-| K.6A | identify two-dimensional shapes, including circles, triangles, rectangles, and squares as special rectangles | Partial | Geometry, Area and Volume: Name shapes in any orientation or size. Names shapes; squares as special rectangles is not asked. |
+| K.6A | identify two-dimensional shapes, including circles, triangles, rectangles, and squares as special rectangles | Supported | Geometry, Area and Volume: Name shapes in any orientation or size and Squares are rectangles. |
 | K.6B | identify three-dimensional solids, including cylinders, cones, spheres, and cubes, in the real world | Supported | Geometry, Area and Volume: Flat shapes and solids. |
 | K.6C | identify two-dimensional components of three-dimensional objects | Supported | Geometry, Area and Volume: Flat shapes and solids. |
 | K.6D | identify attributes of two-dimensional shapes using informal and formal geometric language interchangeably | Supported | Geometry, Area and Volume: Name shapes in any orientation or size. |
@@ -71,7 +71,7 @@ Supported and Partial standards build a worksheet from the Texas standard panel 
 | 1.6B | distinguish between attributes that define a two-dimensional or three-dimensional figure and attributes... | Supported | Geometry, Area and Volume: Defining attributes of shapes. |
 | 1.6C | create two-dimensional figures, including circles, triangles, rectangles, and squares, as special... | Supported | Geometry, Area and Volume: Draw shapes. |
 | 1.6D | identify two-dimensional shapes, including circles, triangles, rectangles, and squares, as special... | Supported | Geometry, Area and Volume: Name shapes in any orientation or size. |
-| 1.6E | identify three-dimensional solids, including spheres, cones, cylinders, rectangular prisms (including... | Partial | Geometry, Area and Volume: Flat shapes and solids. Tells flat shapes from solids; describing the attributes of each solid is not asked. |
+| 1.6E | identify three-dimensional solids, including spheres, cones, cylinders, rectangular prisms (including... | Supported | Geometry, Area and Volume: Flat shapes and solids and Describe solids: faces and curved surfaces. |
 | 1.6F | compose two-dimensional shapes by joining two, three, or four figures to produce a target shape in more... | Supported | Geometry, Area and Volume: Shapes that make a figure. |
 | 1.6G | partition two-dimensional figures into two and four fair shares or equal parts and describe the parts... | Supported | Fractions, Decimals and Percents: Halves and fourths. |
 | 1.6H | identify examples and non-examples of halves and fourths | Supported | Fractions, Decimals and Percents: Halves and fourths. |
@@ -98,10 +98,10 @@ Supported and Partial standards build a worksheet from the Texas standard panel 
 | 2.2D | use place value to compare and order whole numbers up to 1,200 using comparative language, numbers, and... | Supported | Number Sense: Compare three-digit numbers and Order three-digit numbers and Compare numbers to 1,200 and Order numbers to 1,200. |
 | 2.2E | locate the position of a given whole number on an open number line | Supported | Number Sense: Read a number line and Mark a number on an open number line and Open number lines to 1,200. |
 | 2.2F | name the whole number that corresponds to a specific point on a number line | Supported | Number Sense: Read a number line. |
-| 2.3A | partition objects into equal parts and name the parts, including halves, fourths, and eighths, using words | Partial | Fractions, Decimals and Percents: Equal shares. Halves, thirds and fourths are generated; eighths are not. |
+| 2.3A | partition objects into equal parts and name the parts, including halves, fourths, and eighths, using words | Supported | Fractions, Decimals and Percents: Equal shares and Halves, fourths and eighths and Compare the size of shares, with eighths. |
 | 2.3B | explain that the more fractional parts used to make a whole, the smaller the part; and the fewer the... | Supported | Fractions, Decimals and Percents: Size of fractional parts and Number of fractional parts in wholes. |
 | 2.3C | use concrete models to count fractional parts beyond one whole using words and recognize how many parts it... | Supported | Fractions, Decimals and Percents: Number of fractional parts in wholes. |
-| 2.3D | identify examples and non-examples of halves, fourths, and eighths | Partial | Fractions, Decimals and Percents: Halves and fourths. Halves and fourths are generated; eighths are not. |
+| 2.3D | identify examples and non-examples of halves, fourths, and eighths | Supported | Fractions, Decimals and Percents: Halves and fourths and Compare the size of shares, with eighths. |
 | 2.4A | recall basic facts to add and subtract within 20 with automaticity | Supported | Addition and Subtraction: Addition and subtraction fluency within 20. |
 | 2.4B | add up to four two-digit numbers and subtract two-digit numbers using mental strategies and algorithms... | Supported | Addition and Subtraction: Add two-digit numbers and Add and subtract within 100. |
 | 2.4C | solve one-step and multi-step word problems involving addition and subtraction within 1,000 using a... | Partial | Number Sense and Addition and Subtraction: Add and subtract word problems within 100 and Add and subtract within 1000. Word problems are generated within 100; multi-step stories within 1,000 are not. |
@@ -114,9 +114,9 @@ Supported and Partial standards build a worksheet from the Texas standard panel 
 | 2.7B | use an understanding of place value to determine the number that is 10 or 100 more or less than a given... | Supported | Number Sense: Mentally add or subtract 10 or 100. |
 | 2.7C | represent and solve addition and subtraction word problems where unknowns may be any one of the terms in... | Supported | Number Sense: Add and subtract word problems within 100. |
 | 2.8A | create two-dimensional shapes based on given attributes, including number of sides and vertices | Supported | Geometry, Area and Volume: Name and draw polygons. |
-| 2.8B | classify and sort three-dimensional solids, including spheres, cones, cylinders, rectangular prisms... | Partial | Geometry, Area and Volume: Compare flat shapes and solids. Compares flat shapes and solids; sorting solids by their attributes is not generated. |
+| 2.8B | classify and sort three-dimensional solids, including spheres, cones, cylinders, rectangular prisms... | Supported | Geometry, Area and Volume: Compare flat shapes and solids and Pick the solid that fits a rule. |
 | 2.8C | classify and sort polygons with 12 or fewer sides according to attributes, including identifying the... | Supported | Geometry, Area and Volume: Name and draw polygons and Is it a polygon?. |
-| 2.8D | compose two-dimensional shapes and three-dimensional solids with given properties or attributes | Partial | Geometry, Area and Volume: Shapes that make a figure. Composes two-dimensional shapes; composing three-dimensional solids is not generated. |
+| 2.8D | compose two-dimensional shapes and three-dimensional solids with given properties or attributes | Supported | Geometry, Area and Volume: Shapes that make a figure and Solids stacked together and Name the solids in a stack. |
 | 2.8E | decompose two-dimensional shapes such as cutting out a square from a rectangle, dividing a shape in half,... | Supported | Geometry, Area and Volume: Shapes that make a figure. |
 | 2.9A | find the length of objects using concrete models for standard units of length | Supported | Measurement and Data: Measure length with a ruler. |
 | 2.9B | describe the inverse relationship between the size of the unit and the number of units needed to equal the... | Supported | Measurement and Data: Measure with two different units. |
@@ -148,7 +148,7 @@ Supported and Partial standards build a worksheet from the Texas standard panel 
 | 3.3B | determine the corresponding fraction greater than zero and less than or equal to one with denominators of... | Supported | Fractions, Decimals and Percents: Fractions on a number line. |
 | 3.3C | explain that the unit fraction 1/b represents the quantity formed by one part of a whole that has been... | Supported | Fractions, Decimals and Percents: Fractions as parts of a whole. |
 | 3.3D | compose and decompose a fraction a/b with a numerator greater than zero and less than or equal to b as a... | Supported | Fractions, Decimals and Percents: Fractions as parts of a whole. |
-| 3.3E | solve problems involving partitioning an object or a set of objects among two or more recipients using... | Partial | Fractions, Decimals and Percents: Equal shares. Equal shares are drawn and named; sharing problems with fraction answers are not generated. |
+| 3.3E | solve problems involving partitioning an object or a set of objects among two or more recipients using... | Supported | Fractions, Decimals and Percents: Equal shares and Share one whole equally and Share a whole or a set equally and Share a set equally. |
 | 3.3F | represent equivalent fractions with denominators of 2, 3, 4, 6, and 8 using a variety of objects and... | Supported | Fractions, Decimals and Percents: Equivalent fractions and comparing fractions. |
 | 3.3G | explain that two fractions are equivalent if and only if they are both represented by the same point on... | Supported | Fractions, Decimals and Percents: Equivalent fractions and comparing fractions. |
 | 3.3H | compare two fractions having the same numerator or denominator in problems by reasoning about their sizes... | Supported | Fractions, Decimals and Percents: Equivalent fractions and comparing fractions. |
@@ -168,7 +168,7 @@ Supported and Partial standards build a worksheet from the Texas standard panel 
 | 3.5C | describe a multiplication expression as a comparison such as 3 x 24 represents 3 times as much as 24 | Supported | Operations and Algebraic Thinking: Multiplicative comparison statements. |
 | 3.5D | determine the unknown whole number in a multiplication or division equation relating three whole numbers... | Supported | Operations and Algebraic Thinking: Unknown number in a multiplication or division equation. |
 | 3.5E | represent real-world relationships using number pairs in a table and verbal descriptions | Supported | Operations and Algebraic Thinking: Number pairs in a table. |
-| 3.6A | classify and sort two- and three-dimensional solids, including cones, cylinders, spheres, triangular and... | Partial | Geometry, Area and Volume: Compare flat shapes and solids. Compares flat shapes and solids; classifying cones, cylinders and prisms by attributes is not generated. |
+| 3.6A | classify and sort two- and three-dimensional solids, including cones, cylinders, spheres, triangular and... | Supported | Geometry, Area and Volume: Compare flat shapes and solids and Name a solid from clues and Pick the solid that fits a rule. |
 | 3.6B | use attributes to recognize rhombuses, parallelograms, trapezoids, rectangles, and squares as examples of... | Supported | Geometry, Area and Volume: Quadrilateral categories. |
 | 3.6C | determine the area of rectangles with whole number side lengths in problems using multiplication related... | Supported | Geometry, Area and Volume: Area of rectangles. |
 | 3.6D | decompose composite figures formed by rectangles into non-overlapping rectangles to determine the area of... | Supported | Geometry, Area and Volume: Area of rectangles. |
@@ -195,7 +195,7 @@ Supported and Partial standards build a worksheet from the Texas standard panel 
 | 4.2B | represent the value of the digit in whole numbers through 1,000,000,000 and decimals to the hundredths... | Supported | Number Sense and Fractions, Decimals and Percents: Read and write multi-digit numbers and Read, write and compare decimals and Compare and use place value with numbers to 1,000,000,000. |
 | 4.2C | compare and order whole numbers to 1,000,000,000 and represent comparisons using the symbols >, <, or = | Supported | Number Sense: Compare four- and five-digit numbers and Order four-digit numbers and Compare and use place value with numbers to 1,000,000,000 and Order numbers to 1,000,000,000. |
 | 4.2D | round whole numbers to a given place value through the hundred thousands place | Supported | Number Sense: Round multi-digit numbers. |
-| 4.2E | represent decimals, including tenths and hundredths, using concrete and visual models and money | Partial | Fractions, Decimals and Percents and Number Sense: Fractions and decimals and Read, write and compare decimals. Decimals are shown as numerals and on number lines; concrete and money models are not generated. |
+| 4.2E | represent decimals, including tenths and hundredths, using concrete and visual models and money | Supported | Fractions, Decimals and Percents and Number Sense: Fractions and decimals and Read, write and compare decimals and Tenths on a strip and Hundredths on a grid and Decimals and money from models. |
 | 4.2F | compare and order decimals using concrete and visual models to the hundredths | Supported | Number Sense: Compare decimals and Order decimals. |
 | 4.2G | relate decimals to fractions that name tenths and hundredths | Supported | Fractions, Decimals and Percents: Fractions and decimals. |
 | 4.2H | determine the corresponding decimal to the tenths or hundredths place of a specified point on a number line | Supported | Fractions, Decimals and Percents: Fractions and decimals. |
@@ -248,9 +248,9 @@ Supported and Partial standards build a worksheet from the Texas standard panel 
 | 5.3A | estimate to determine solutions to mathematical and real-world problems involving addition, subtraction,... | Partial | Number Sense: Two-step word problems and Round multi-digit numbers. Estimate-and-solve stories round to the nearest ten; estimating with decimals and the other operations is not generated. |
 | 5.3B | multiply with fluency a three-digit number by a two-digit number using the standard algorithm | Supported | Multiplication and Division: Multiply up to three digits by four digits. |
 | 5.3C | solve with proficiency for quotients of up to a four-digit dividend by a two-digit divisor using... | Supported | Multiplication and Division: Divide four-digit numbers by two-digit numbers. |
-| 5.3D | represent multiplication of decimals with products to the hundredths using objects and pictorial models,... | Partial | Fractions, Decimals and Percents: Add, subtract, multiply and divide decimals. Decimal products and quotients are generated as computation; objects, pictorial models and area models are not. |
+| 5.3D | represent multiplication of decimals with products to the hundredths using objects and pictorial models,... | Supported | Fractions, Decimals and Percents: Add, subtract, multiply and divide decimals and Multiply and divide decimals with strips and groups and Multiply decimals with an area model and Shade an area model, then multiply. |
 | 5.3E | solve for products of decimals to the hundredths, including situations involving money, using strategies... | Supported | Fractions, Decimals and Percents: Add, subtract, multiply and divide decimals. |
-| 5.3F | represent quotients of decimals to the hundredths, up to four-digit dividends and two-digit whole number... | Partial | Fractions, Decimals and Percents: Add, subtract, multiply and divide decimals. Decimal products and quotients are generated as computation; objects, pictorial models and area models are not. |
+| 5.3F | represent quotients of decimals to the hundredths, up to four-digit dividends and two-digit whole number... | Supported | Fractions, Decimals and Percents: Add, subtract, multiply and divide decimals and Multiply and divide decimals with strips and groups and Multiply decimals with an area model and Shade an area model, then multiply. |
 | 5.3G | solve for quotients of decimals to the hundredths, up to four-digit dividends and two-digit whole number... | Supported | Fractions, Decimals and Percents and Multiplication and Division: Add, subtract, multiply and divide decimals and Divide four-digit numbers by two-digit numbers. |
 | 5.3H | represent and solve addition and subtraction of fractions with unequal denominators referring to the same... | Supported | Fractions, Decimals and Percents: Fraction addition and subtraction problems and Add and subtract fractions and mixed numbers. |
 | 5.3I | represent and solve multiplication of a whole number and a fraction that refers to the same whole using... | Supported | Fractions, Decimals and Percents: Fraction multiplication problems and Multiply fractions. |
