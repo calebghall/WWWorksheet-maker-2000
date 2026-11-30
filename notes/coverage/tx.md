@@ -2,8 +2,8 @@
 
 Source: Texas Essential Knowledge and Skills for Mathematics (2012), imported from the Common Standards Project. 242 standards.
 
-- Supported: 208
-- Partial: 34
+- Supported: 209
+- Partial: 33
 - Gap: 0
 
 Supported and Partial standards build a worksheet from the Texas standard panel of the worksheet maker (standards/tx.crosswalk.json maps each standard to its presets). Partial rows list what differs from the standard. Gaps by grade: none.
@@ -228,7 +228,7 @@ Supported and Partial standards build a worksheet from the Texas standard panel 
 | 4.7D | draw an angle with a given measure | Supported | Geometry, Area and Volume: Measure and draw angles with a protractor. |
 | 4.7E | determine the measure of an unknown angle formed by two non-overlapping adjacent angles given one or both... | Supported | Geometry, Area and Volume: Angle measure is additive. |
 | 4.8A | identify relative sizes of measurement units within the customary and metric systems | Supported | Measurement and Data: Convert measurement units. |
-| 4.8B | convert measurements within the same measurement system, customary or metric, from a smaller unit into a... | Partial | Measurement and Data: Convert measurement units. Converts a larger unit to a smaller unit; converting a smaller unit to a larger one is not generated. |
+| 4.8B | convert measurements within the same measurement system, customary or metric, from a smaller unit into a... | Supported | Measurement and Data: Convert measurement units and Convert to a larger unit. |
 | 4.8C | solve problems that deal with measurements of length, intervals of time, liquid volumes, mass, and money... | Supported | Number Sense: Measurement word problems. |
 | 4.9A | represent data on a frequency table, dot plot, or stem-and-leaf plot marked with whole numbers and fractions | Supported | Measurement and Data: Line plots with fractional units and Frequency tables and Stem-and-leaf plots. |
 | 4.9B | solve one- and two-step problems using data in whole number, decimal, and fraction form in a frequency... | Partial | Measurement and Data: Line plots with fractional units and Two-step problems with frequency tables and Problems with stem-and-leaf plots. Frequency tables and stem-and-leaf plots use whole-number data; decimal and fraction data values appear only in line plots. |

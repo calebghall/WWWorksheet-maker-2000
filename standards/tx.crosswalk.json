@@ -1288,10 +1288,10 @@
   },
   "4.8B": {
    "to": [
-    "meas.convert-measurement-units"
+    "meas.convert-measurement-units",
+    "meas.convert-to-larger-unit"
    ],
-   "status": "partial",
-   "note": "Converts a larger unit to a smaller unit; converting a smaller unit to a larger one is not generated."
+   "status": "supported"
   },
   "4.8C": {
    "to": [

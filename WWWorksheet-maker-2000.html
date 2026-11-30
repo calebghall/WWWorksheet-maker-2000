@@ -3287,6 +3287,16 @@ function nsxConvM(rng, L) {
 
 const nsConvMHtml = (p, key, x) => p.kind === 'mix' ? `${p.a} ${p.big} ${p.b} ${p.small} = ${x(p.ans, 4)} ${p.small}` : `${p.n} ${p.big} = ${x(p.ans, 4)} ${p.small}`;
 
+/* Convert a smaller unit to a larger one (the reverse of convm): the amount is always a whole multiple of the factor.
+   L1 small tables, L2 every pair, L3 larger counts of the larger unit. */
+function nsxConvL(rng, L) {
+  const pool = L === 1 ? NS_CONV.filter(r => ['m', 'yd', 'ft', 'lb', 'gal', 'qt', 'pt'].includes(r[0])) : NS_CONV, [big, small, f] = pick(rng, pool);
+  const n = ri(rng, 2, L === 3 ? (f >= 1000 ? 19 : 20) : f >= 1000 ? 9 : 12), amt = n * f;
+  return { mod: 'ns', type: 'convs', prompt: 'Write in the larger unit:', big, small, amt: cnum(amt), ans: String(n), sig: `cl${n}${big}${small}`, ew: (`${cnum(amt)} ${small} = `.length + 5) * 0.62 + BW + 1, eh: 1.1 + 1.6 };
+}
+
+const nsConvLHtml = (p, key, x) => `${p.amt} ${p.small} = ${x(p.ans, 3)} ${p.big}`;
+
 /* Area and perimeter of rectangles, including an unknown side. L1 area or perimeter, L2 adds unknown sides, L3 larger numbers. */
 function nsxRectF(rng, L) {
   const unit = pick(rng, ['cm', 'in', 'ft', 'm', 'yd']), thing = pick(rng, ['garden', 'rug', 'poster', 'playground', 'patio', 'banner']), mx = L === 1 ? 12 : L === 2 ? 20 : 50;
@@ -3447,6 +3457,7 @@ const nsLinePlot5Html = (p, key, x) => p.kind === 'make' ? `<div class="wt">${p.
 defTypes("ns", "Measurement and perimeter", [
   { id: "perim", label: "Perimeter", blurb: "From side lengths, an unknown side, or same perimeter and same area.", on: false, gen: nsxPerim, html: nsPerimHtml },
 { id: "convm", label: "Convert measurement units", blurb: "Length, mass, liquid volume and time, larger unit to smaller.", on: false, gen: nsxConvM, html: nsConvMHtml },
+{ id: "convs", label: "Convert to a larger unit", blurb: "Length, mass, liquid volume and time, smaller unit to larger (whole numbers).", on: false, gen: nsxConvL, html: nsConvLHtml },
 { id: "rectf", label: "Rectangle area and perimeter", blurb: "Area, perimeter and unknown sides in real-world problems.", on: false, gen: nsxRectF, html: nsRectFHtml },
 { id: "lineplot", label: "Line plots with fractions", blurb: "Read line plots marked in halves, fourths and eighths: counts, comparisons, spread and totals.", on: false, gen: nsxLinePlot, html: nsLinePlotHtml },
   { id: "conv5", label: "Convert units, decimals and fractions", blurb: "Larger to smaller units with decimals, fractions and money, and multi-step problems.", on: false, gen: nsxConv5, html: nsConv5Html },
@@ -7502,6 +7513,7 @@ const STANDARDS = [
   { id: 'frac.fractions-decimals', t: 'Fractions and decimals', m: 'frac', frac: { types: ['ns.fdec'], level: 3 } },
   { id: 'num.compare-decimals', t: 'Compare decimals', m: 'num', num: { types: ['ns.compare'], level: 3 } },
   { id: 'meas.convert-measurement-units', t: 'Convert measurement units', m: 'meas', meas: { types: ['ns.convm'], level: 2 } },
+  { id: 'meas.convert-to-larger-unit', t: 'Convert to a larger unit', m: 'meas', meas: { types: ['ns.convs'], level: 2 } },
   { id: 'num.measurement-word-problems', t: 'Measurement word problems', m: 'num', num: { types: ['ns.mword'], level: 3 } },
   { id: 'geom.area-perimeter-rectangles', t: 'Area and perimeter of rectangles', m: 'geom', geom: { types: ['ns.rectf'], level: 2 } },
   { id: 'meas.line-plots-fractional-units', t: 'Line plots with fractional units', m: 'meas', meas: { types: ['ns.lineplot'], level: 2 } },
@@ -8159,6 +8171,7 @@ const TYPE_HOME = {
   "vis.rulq": ["meas", "Measuring and tools"],
   "vis.mvol": ["meas", "Measuring and tools"],
   "ns.convm": ["meas", "Unit conversions"],
+  "ns.convs": ["meas", "Unit conversions"],
   "ns.conv5": ["meas", "Unit conversions"],
   "vis.sort": ["meas", "Graphs and line plots"],
   "vis.tally": ["meas", "Graphs and line plots"],

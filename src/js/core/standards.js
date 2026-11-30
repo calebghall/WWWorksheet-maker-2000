@@ -132,6 +132,7 @@ const STANDARDS = [
   { id: 'frac.fractions-decimals', t: 'Fractions and decimals', m: 'frac', frac: { types: ['ns.fdec'], level: 3 } },
   { id: 'num.compare-decimals', t: 'Compare decimals', m: 'num', num: { types: ['ns.compare'], level: 3 } },
   { id: 'meas.convert-measurement-units', t: 'Convert measurement units', m: 'meas', meas: { types: ['ns.convm'], level: 2 } },
+  { id: 'meas.convert-to-larger-unit', t: 'Convert to a larger unit', m: 'meas', meas: { types: ['ns.convs'], level: 2 } },
   { id: 'num.measurement-word-problems', t: 'Measurement word problems', m: 'num', num: { types: ['ns.mword'], level: 3 } },
   { id: 'geom.area-perimeter-rectangles', t: 'Area and perimeter of rectangles', m: 'geom', geom: { types: ['ns.rectf'], level: 2 } },
   { id: 'meas.line-plots-fractional-units', t: 'Line plots with fractional units', m: 'meas', meas: { types: ['ns.lineplot'], level: 2 } },

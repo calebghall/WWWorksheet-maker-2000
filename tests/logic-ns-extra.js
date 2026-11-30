@@ -4,7 +4,7 @@ const html=fs.readFileSync(path.join(__dirname,'..','WWWorksheet-maker-2000.html
 const js=html.split('<script>')[1].split('</script>')[0].split('/*==DOM==*/')[0];
 const ctx={Math,console,globalThis:null};ctx.globalThis=ctx;vm.createContext(ctx);vm.runInContext(js,ctx);
 const SP=ctx.__SP,E=x=>vm.runInContext(x,ctx),bad=[];let n=0;
-const TYPES=['ordsm','placew','roundw','fdec','tenx','rulepat','facmodel','convm','rectf','mword','lineplot'];
+const TYPES=['ordsm','placew','roundw','fdec','tenx','rulepat','facmodel','convm','convs','rectf','mword','lineplot'];
 const num=s=>Number(String(s).replace(/,/g,'')),cn=v=>v>=1000?String(v).replace(/\B(?=(\d{3})+(?!\d))/g,','):String(v);
 const ev=e=>Function('"use strict";return ('+e.replace(/,/g,'').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-')+')')();
 const PL=['ones','tens','hundreds','thousands','ten thousands','hundred thousands'],UN={ten:10,hundred:100,thousand:1000,'ten thousand':10000,'hundred thousand':100000};
@@ -48,6 +48,8 @@ function chk(p,id,L){n++;const e=m=>bad.push(`${id} L${L}: ${m} ${JSON.stringify
  case 'convm':{const row=E('NS_CONV').find(r=>r[0]===p.big&&r[1]===p.small);if(!row){e('pair');break;}const f=row[2];
   if(p.kind==='one'){if(p.ans!==cn(p.n*f)||p.n<2)e('one');}else if(p.ans!==cn(p.a*f+p.b)||p.b<1||p.b>=f)e('mix');
   if(p.kind==='mix'&&L!==3)e('mix level');break;}
+ case 'convs':{const row=E('NS_CONV').find(r=>r[0]===p.big&&r[1]===p.small);if(!row){e('pair');break;}const f=row[2];
+  if(+p.ans<2||num(p.amt)!==+p.ans*f||p.ans!==String(num(p.amt)/f))e('amount');break;}
  case 'rectf':{const A=p.l*p.w,P=2*(p.l+p.w);if(p.l<=p.w||p.w<2)e('sides');if(ev(p.eq)!==+p.ans)e('eq');
   if(p.kind==='area'&&+p.ans!==A)e('area');if(p.kind==='perim'&&+p.ans!==P)e('perim');
   if(p.kind==='unkA'&&(!p.text.includes(`area of ${A} `)||![p.l,p.w].includes(+p.ans)))e('unkA');if(p.kind==='unkP'&&(!p.text.includes(`perimeter of ${P} `)||![p.l,p.w].includes(+p.ans)))e('unkP');

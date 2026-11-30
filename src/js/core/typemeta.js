@@ -167,6 +167,7 @@ const TYPE_HOME = {
   "vis.rulq": ["meas", "Measuring and tools"],
   "vis.mvol": ["meas", "Measuring and tools"],
   "ns.convm": ["meas", "Unit conversions"],
+  "ns.convs": ["meas", "Unit conversions"],
   "ns.conv5": ["meas", "Unit conversions"],
   "vis.sort": ["meas", "Graphs and line plots"],
   "vis.tally": ["meas", "Graphs and line plots"],
