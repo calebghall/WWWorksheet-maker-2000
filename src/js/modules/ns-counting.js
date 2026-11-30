@@ -17,13 +17,13 @@ const seqProb = (type, prompt, vals, rng) => {
   return { mod: 'ns', type, prompt, terms, idx, sig: `${type}${terms}${idx}`, ew: terms.reduce((a, s, i) => a + Math.max(s.length * 0.62 + 0.9, idx.includes(i) ? 3.0 : 0), 0) + 1, eh: 1.1 + 1.6 };
 };
 
-/* count to 100 by ones, fives and tens (L2 and L3 also count back from 10). */
+/* count to 100 by ones, fives and tens (L2 and L3 also count back; L2 from 10 or less, L3 from up to 30). */
 function nsxKseq(rng, L) {
   const kind = pick(rng, L === 1 ? ['t', 'f', 'o'] : ['t', 'f', 'o', 'b']);
   if (kind === 'f') { const s = 5 * ri(rng, 0, 14); return seqProb('kseq', 'Count by fives. Fill in the blanks:', Array.from({ length: 6 }, (_, i) => s + 5 * i), rng); }
   if (kind === 't') { const s = 10 * ri(rng, 0, 5); return seqProb('kseq', 'Count by tens. Fill in the blanks:', Array.from({ length: 6 }, (_, i) => s + 10 * i), rng); }
   if (kind === 'o') { const s = ri(rng, 1, L === 3 ? 95 : 94); return seqProb('kseq', 'Count on. Fill in the missing numbers:', Array.from({ length: 6 }, (_, i) => s + i), rng); }
-  const s = ri(rng, 5, 10); return seqProb('kseq', 'Count back. Fill in the missing numbers:', Array.from({ length: 6 }, (_, i) => s - i), rng);
+  const s = L === 3 ? ri(rng, 6, 30) : ri(rng, 5, 10); return seqProb('kseq', 'Count back. Fill in the missing numbers:', Array.from({ length: 6 }, (_, i) => s - i), rng);
 }
 
 /* count within 1000 by 5s, 10s and 100s. */
@@ -188,7 +188,7 @@ const nsRule2gHtml = (p, key) => `${vwrap(p.lines[0], 2.9)}${vwrap(p.lines[1], 2
 defTypes("ns", "Counting and number lines", [
   { id: "skip", label: "Skip counting and patterns", blurb: "Fill in the missing numbers.", on: true, gen: nsSkip, html: nsSkipHtml },
   { id: "cfwd", label: "Count on or back", blurb: "Count from any number, back from 20, or by 1, 2, 5 to 120.", on: false, gen: nsxCount, html: nsCfwdHtml },
-  { id: "kseq", label: "Count to 100", blurb: "Count by ones and tens, or back from 10.", on: false, gen: nsxKseq, html: nsKseqHtml },
+  { id: "kseq", label: "Count to 100", blurb: "Count by ones, fives and tens, or back from 10 (back from 30 at the top level).", on: false, gen: nsxKseq, html: nsKseqHtml },
   { id: "cseq", label: "Count to 1000", blurb: "Count by 5s, 10s and 100s.", on: false, gen: nsxCseq, html: nsCseqHtml },
   { id: "parity", label: "Even and odd", blurb: "Circle even or odd, or pick out numbers in a list.", on: false, gen: nsParity, html: nsParityHtml },
   { id: "par20", label: "Odd and even to 20", blurb: "Pair the objects, or write an even number as two equal addends.", on: false, gen: nsxPar20, html: nsPar20Html },

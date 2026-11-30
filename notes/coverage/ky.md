@@ -2,8 +2,8 @@
 
 Source: Kentucky Academic Standards: Mathematics (2019), imported from the Common Standards Project. 149 standards.
 
-- Supported: 138
-- Partial: 11
+- Supported: 141
+- Partial: 8
 - Gap: 0
 
 Supported and Partial standards build a worksheet from the Kentucky standard panel of the worksheet maker (standards/ky.crosswalk.json maps each standard to its presets). Partial rows list what differs from the standard. Gaps by grade: none.
@@ -12,7 +12,7 @@ Supported and Partial standards build a worksheet from the Kentucky standard pan
 
 | Standard | Focus | Status | Module and notes |
 |---|---|---|---|
-| KY.K.CC.1 | Count | Partial | Number Sense: Count by fives and tens. Counting back starts at 10 or less; KY counts back from 30. |
+| KY.K.CC.1 | Count | Supported | Number Sense: Count to 100 and back from 30. |
 | KY.K.CC.2 | Count forward beginning from a given number within the known sequence within 100 (instead of having to... | Supported | Number Sense: Count on from any number. |
 | KY.K.CC.3 | Represent numbers. | Supported | Number Sense: Write numbers 0 to 20 and show quantities. |
 | KY.K.CC.4 | Understand the relationship between numbers and quantities; connect counting to cardinality. | Supported | Number Sense: Count to tell how many. |
@@ -23,7 +23,7 @@ Supported and Partial standards build a worksheet from the Kentucky standard pan
 | KY.K.OA.2 | Solve addition and subtraction word problems and add and subtract within 10 by using objects or drawings... | Supported | Addition and Subtraction: Add and subtract within 10. |
 | KY.K.OA.3 | Decompose numbers less than or equal to 10. | Supported | Operations and Algebraic Thinking: Decompose numbers to 10. |
 | KY.K.OA.4 | For any number from 1 to 9, find the number that makes 10 when added to the given number by using objects... | Supported | Operations and Algebraic Thinking: Make ten. |
-| KY.K.OA.5 | Fluently add and subtract within 5. | Partial | Addition and Subtraction: Addition and subtraction fluency within 10. Sums and differences go up to 10; KY fluency is within 5. |
+| KY.K.OA.5 | Fluently add and subtract within 5. | Supported | Addition and Subtraction: Addition and subtraction fluency within 5. |
 | KY.K.NBT.1 | Compose and decompose numbers from 11 to 19 using quantities (numbers with units) of ten ones and some... | Supported | Operations and Algebraic Thinking: Compose and decompose 11 to 19. |
 | KY.K.MD.1 | Describe measurable attributes (length, height, weight, width, depth) of an object or a set of objects... | Supported | Measurement and Data: Compare length, height and weight. |
 | KY.K.MD.2 | Directly compare two objects with a measurable attribute in common, to see which object has "more of"/... | Supported | Measurement and Data: Directly compare two objects. |
@@ -167,7 +167,7 @@ Supported and Partial standards build a worksheet from the Kentucky standard pan
 | KY.5.NBT.2 | Multiply and divide by powers of 10.<ul><li>Explain patterns in the number of zeros of the product when... | Supported | Fractions, Decimals and Percents: Powers of 10. |
 | KY.5.NBT.3 | Read, write and compare decimals to thousandths. | Supported | Fractions, Decimals and Percents and Number Sense: Read, write and compare decimals. |
 | KY.5.NBT.4 | Use place value understanding to round decimals to any place. | Supported | Fractions, Decimals and Percents: Round decimals. |
-| KY.5.NBT.5 | Fluently multiply multi-digit whole numbers (not to exceed four-digit by two-digit multiplication) using... | Partial | Multiplication and Division: Multiply up to three digits by four digits. The preset multiplies up to four digits by three digits; KY stops at four digits by two digits. |
+| KY.5.NBT.5 | Fluently multiply multi-digit whole numbers (not to exceed four-digit by two-digit multiplication) using... | Supported | Multiplication and Division: Multiply up to four digits by two digits. |
 | KY.5.NBT.6 | Divide up to four-digit dividends by two-digit divisors. | Supported | Multiplication and Division: Divide four-digit numbers by two-digit numbers. |
 | KY.5.NBT.7 | Operations with decimals to hundredths. | Supported | Fractions, Decimals and Percents: Add, subtract, multiply and divide decimals. |
 | KY.5.NF.1 | Efficiently add and subtract fractions with unlike denominators (including mixed numbers) by<ul><li>using... | Supported | Fractions, Decimals and Percents: Add and subtract fractions and mixed numbers. |

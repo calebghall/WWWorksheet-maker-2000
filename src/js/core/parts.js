@@ -144,7 +144,7 @@ function clampMod(out) {
 
   out.as.addends = inEnum(+out.as.addends, [2, 3, 4], 2);
 
-  out.as.cap = inEnum(+out.as.cap, [0, 10, 20, 30, 100, 1000, 1000000], 0);
+  out.as.cap = inEnum(+out.as.cap, [0, 5, 10, 20, 30, 100, 1000, 1000000], 0);
 
   out.as.second = inEnum(out.as.second, ['digits', 'tens', 'mix'], 'digits');
 

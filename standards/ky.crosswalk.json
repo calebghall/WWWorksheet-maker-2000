@@ -4,10 +4,9 @@
  "rows": {
   "KY.K.CC.1": {
    "to": [
-    "num.count-fives-tens"
+    "num.count-to-100-back-from-30"
    ],
-   "status": "partial",
-   "note": "Counting back starts at 10 or less; KY counts back from 30."
+   "status": "supported"
   },
   "KY.K.CC.2": {
    "to": [
@@ -71,10 +70,9 @@
   },
   "KY.K.OA.5": {
    "to": [
-    "addsub.addition-subtraction-fluency-within-10"
+    "addsub.addition-subtraction-fluency-within-5"
    ],
-   "status": "partial",
-   "note": "Sums and differences go up to 10; KY fluency is within 5."
+   "status": "supported"
   },
   "KY.K.NBT.1": {
    "to": [
@@ -797,10 +795,9 @@
   },
   "KY.5.NBT.5": {
    "to": [
-    "muldiv.multiply-up-three-digits-four-digits"
+    "muldiv.multiply-four-digits-two-digits"
    ],
-   "status": "partial",
-   "note": "The preset multiplies up to four digits by three digits; KY stops at four digits by two digits."
+   "status": "supported"
   },
   "KY.5.NBT.6": {
    "to": [

@@ -258,7 +258,10 @@ const STANDARDS = [
   { id: 'frac.decimals-and-money-models', t: 'Decimals and money from models', m: 'frac', frac: { types: ['vis.decmodel'], level: 3 } },
   { id: 'frac.decimal-operations-models', t: 'Multiply and divide decimals with strips and groups', m: 'frac', frac: { types: ['vis.decops'], level: 1 } },
   { id: 'frac.decimal-area-model', t: 'Multiply decimals with an area model', m: 'frac', frac: { types: ['vis.decops'], level: 2 } },
-  { id: 'frac.decimal-area-model-shade', t: 'Shade an area model, then multiply', m: 'frac', frac: { types: ['vis.decops'], level: 3 } }
+  { id: 'frac.decimal-area-model-shade', t: 'Shade an area model, then multiply', m: 'frac', frac: { types: ['vis.decops'], level: 3 } },
+  { id: 'num.count-to-100-back-from-30', t: 'Count to 100 and back from 30', m: 'num', num: { types: ['ns.kseq'], level: 3 } },
+  { id: 'addsub.addition-subtraction-fluency-within-5', t: 'Addition and subtraction fluency within 5', m: 'addsub', as: AS(1, 1, { format: 'horizontal', cap: 5 }) },
+  { id: 'muldiv.multiply-four-digits-two-digits', t: 'Multiply up to four digits by two digits', m: 'muldiv', md: MD({ div: false, mode: 'digits', da: 4, db: 2 }) }
 ];
 const STD_BY_ID = {}; STANDARDS.forEach(s => { STD_BY_ID[s.id] = s; });
 /* Framework data is in STD_FW (framework.js); fw defaults to the default framework. A framework that is not loaded yet has no rows. */
