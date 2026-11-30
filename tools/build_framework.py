@@ -50,5 +50,7 @@ meta = dict(src['meta'], framework=fw, imported=str(datetime.date.today()),
             csp_note='license field empty in CSP for this set; confirm reuse terms with the publisher' if not src['meta'].get('license') else None)
 os.makedirs(outdir, exist_ok=True)
 json.dump({'meta': meta, 'rows': imp}, open(f'{outdir}/{fw}.json', 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
-json.dump(ann, open(f'{outdir}/{fw}.annotations.json', 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+ann_path = f'{outdir}/{fw}.annotations.json'
+if os.path.exists(ann_path): print('kept existing', ann_path, '(hand-kept layer is never overwritten)')
+else: json.dump(ann, open(ann_path, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 print(fw, len(imp), 'rows;', len(ann), 'annotations;', sum(a['status'] == 'retype' for a in ann.values()), 'to retype')

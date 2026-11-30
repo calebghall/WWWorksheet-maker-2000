@@ -9,7 +9,7 @@ src/js/core/standards.js, every row is a standard of the framework.
 
 Attribution: the standards data format comes from the Common Standards Project (https://commonstandardsproject.com, D2L Corporation),
 CC BY 3.0 US (http://creativecommons.org/licenses/by/3.0/us/). The standards text itself is public record."""
-import glob, hashlib, json, os, re, sys
+import glob, hashlib, html, json, os, re, sys
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 GRADES = ('K', '1', '2', '3', '4', '5')
@@ -19,7 +19,19 @@ def default_id():
     return re.search(r"id: '(\w+)'", open(root + 'src/js/core/framework.js', encoding='utf-8').read()).group(1)
 
 
+def plain(t):
+    """Imported text can hold markup (Kentucky bullet lists: <ul><li>..</li></ul>); the panel prints text, so flatten it."""
+    if '<' not in t and '&' not in t: return t
+    t = re.sub(r'\s*<ul>\s*', ': ', t)
+    t = re.sub(r'\s*</li>\s*<li>\s*', '; ', t)
+    t = re.sub(r'\s*</ul>\s*', '. ', t)
+    t = re.sub(r'</?[a-zA-Z][^>]*>', '', t)
+    t = re.sub(r'[:;.]\s*\.', '.', html.unescape(t))
+    return re.sub(r'\s+', ' ', t).strip()
+
+
 def clean(t):
+    t = plain(t)
     t = re.sub(r'^(\d+\s+)+(?=[A-Z])', '', t, count=1)
     t = re.sub(r' \( or or \)', '', t, count=1)
     if re.match(r'[a-z]', t): t = re.sub(r'^[^.]*\.\s+', '', t, count=1)
@@ -82,7 +94,7 @@ def write_dist(fws):
     for fw, p in fws.items():
         body = f"stdRegister('{fw}',{dump(p)});\n"
         name = f"{fw}.{hashlib.sha1(body.encode('utf-8')).hexdigest()[:8]}.js"
-        open(d + name, 'w', encoding='utf-8').write(body)
+        open(d + name, 'w', encoding='utf-8', newline='\n').write(body)
         files[fw] = 'standards/' + name
     return files
 

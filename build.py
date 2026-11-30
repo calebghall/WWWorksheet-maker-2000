@@ -34,12 +34,12 @@ if site:
     out = root + 'dist/'
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out)
-    open(out + 'index.html', 'w', encoding='utf-8').write(page)
+    open(out + 'index.html', 'w', encoding='utf-8', newline='\n').write(page)
     shutil.copytree(root + 'assets/coins', out + 'assets/coins')
     os.makedirs(out + 'standards')
     for f in files.values(): shutil.copy(root + f.replace('standards/', 'standards/dist/'), out + f)
     open(out + '.nojekyll', 'w').close()
     print('built site', len(page))
 else:
-    open(root + 'WWWorksheet-maker-2000.html', 'w', encoding='utf-8').write(page)
+    open(root + 'WWWorksheet-maker-2000.html', 'w', encoding='utf-8', newline='\n').write(page)
     print('built', len(page))

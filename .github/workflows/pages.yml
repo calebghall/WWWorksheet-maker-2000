@@ -21,9 +21,12 @@ jobs:
       - run: python3 build.py
       - run: |
           for t in tests/logic-*.js; do
-            [ "$t" = tests/logic-site.js ] && continue
             node "$t" || { echo "FAILED $t"; exit 1; }
-          done      
+          done
+      - name: Coverage notes are current
+        run: |
+          node tests/coverage.js > /dev/null
+          git diff --exit-code -- notes || { echo "notes/coverage out of date: run node tests/coverage.js and commit"; exit 1; }
       - run: python3 build.py --target site
       - run: node tests/site-check.js
       - uses: actions/upload-pages-artifact@v3

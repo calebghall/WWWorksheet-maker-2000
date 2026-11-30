@@ -12,4 +12,10 @@ if(!fs.existsSync(path.join(dist,'.nojekyll')))bad.push('no .nojekyll');
 const man=JSON.parse(html.match(/const STD_MANIFEST = (.*);/)[1]);
 if(!man.some(m=>m.id==='tn'&&!m.file))bad.push('tn should be embedded');
 for(const m of man)if(m.file&&(m.file.startsWith('/')||!fs.existsSync(path.join(dist,m.file))))bad.push('framework file missing or absolute: '+m.file);
+/* size budget: raise a limit on purpose, in the same commit that explains why (about 10% above the sizes of 2026-11-29) */
+const BUDGET = { page: 860000, single: 1020000, framework: 150000 };
+if (html.length > BUDGET.page) bad.push(`site page ${html.length} bytes is over the ${BUDGET.page} budget`);
+for (const m of man) if (m.file) { const n = fs.statSync(path.join(dist, m.file)).size; if (n > BUDGET.framework) bad.push(`${m.file} ${n} bytes is over the ${BUDGET.framework} budget`); }
+const single = path.join(__dirname, '..', 'WWWorksheet-maker-2000.html');
+if (fs.existsSync(single) && fs.statSync(single).size > BUDGET.single) bad.push(`single-file page ${fs.statSync(single).size} bytes is over the ${BUDGET.single} budget`);
 console.log('site build: html',html.length,'bytes; issues',bad,bad.length);process.exit(bad.length?1:0);
