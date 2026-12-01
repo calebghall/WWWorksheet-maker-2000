@@ -2,8 +2,8 @@
 
 Source: Texas Essential Knowledge and Skills for Mathematics (2012), imported from the Common Standards Project. 242 standards.
 
-- Supported: 210
-- Partial: 32
+- Supported: 212
+- Partial: 30
 - Gap: 0
 
 Supported and Partial standards build a worksheet from the Texas standard panel of the worksheet maker (standards/tx.crosswalk.json maps each standard to its presets). Partial rows list what differs from the standard. Gaps by grade: none.
@@ -231,7 +231,7 @@ Supported and Partial standards build a worksheet from the Texas standard panel 
 | 4.8B | convert measurements within the same measurement system, customary or metric, from a smaller unit into a... | Supported | Measurement and Data: Convert measurement units and Convert to a larger unit. |
 | 4.8C | solve problems that deal with measurements of length, intervals of time, liquid volumes, mass, and money... | Supported | Number Sense: Measurement word problems. |
 | 4.9A | represent data on a frequency table, dot plot, or stem-and-leaf plot marked with whole numbers and fractions | Supported | Measurement and Data: Line plots with fractional units and Frequency tables and Stem-and-leaf plots. |
-| 4.9B | solve one- and two-step problems using data in whole number, decimal, and fraction form in a frequency... | Partial | Measurement and Data: Line plots with fractional units and Two-step problems with frequency tables and Problems with stem-and-leaf plots. Frequency tables and stem-and-leaf plots use whole-number data; decimal and fraction data values appear only in line plots. |
+| 4.9B | solve one- and two-step problems using data in whole number, decimal, and fraction form in a frequency... | Supported | Measurement and Data: Line plots with fractional units and Two-step problems with frequency tables and Problems with stem-and-leaf plots and Frequency tables of decimal and fraction measurements and Problems with frequency tables of decimal and fraction measurements and Problems with stem-and-leaf plots of decimal measurements. |
 | 4.10A | distinguish between fixed and variable expenses | Supported | Time and Money: Fixed and variable expenses and Sort fixed and variable expenses. |
 | 4.10B | calculate profit in a given situation | Supported | Time and Money: Calculate profit. |
 | 4.10C | compare the advantages and disadvantages of various savings options | Partial | Time and Money: Savings options and Complete sentences about money ideas. Worksheets pick an advantage or a disadvantage of each option; they do not compare options in writing; a word-bank sentence completion adds recall of the explanation (mixed money topics, not one topic per standard). |
@@ -270,7 +270,7 @@ Supported and Partial standards build a worksheet from the Texas standard panel 
 | 5.8A | describe the key attributes of the coordinate plane, including perpendicular number lines (axes) where the... | Supported | Geometry, Area and Volume: Graph and name points in the first quadrant. |
 | 5.8B | describe the process for graphing ordered pairs of numbers in the first quadrant of the coordinate plane | Supported | Geometry, Area and Volume: Graph and name points in the first quadrant. |
 | 5.8C | graph in the first quadrant of the coordinate plane ordered pairs of numbers arising from mathematical and... | Supported | Geometry, Area and Volume: Graph real-world problems. |
-| 5.9A | represent categorical data with bar graphs or frequency tables and numerical data, including data sets of... | Partial | Measurement and Data: Scaled pictographs and bar graphs and Line plots and operations and Frequency tables and Stem-and-leaf plots. Bar graphs, frequency tables, line plots and whole-number stem-and-leaf plots are generated; stem-and-leaf plots of decimal measurements are not. |
+| 5.9A | represent categorical data with bar graphs or frequency tables and numerical data, including data sets of... | Supported | Measurement and Data: Scaled pictographs and bar graphs and Line plots and operations and Frequency tables and Stem-and-leaf plots and Stem-and-leaf plots of decimal measurements. |
 | 5.9B | represent discrete paired data on a scatterplot | Supported | Geometry, Area and Volume: Scatterplot of paired data. |
 | 5.9C | solve one- and two-step problems using data from a frequency table, dot plot, bar graph, stem-and-leaf... | Supported | Measurement and Data: Scaled pictographs and bar graphs and Line plots and operations and Two-step problems with frequency tables and Problems with stem-and-leaf plots. |
 | 5.10A | define income tax, payroll tax, sales tax, and property tax | Supported | Time and Money: Kinds of taxes. |

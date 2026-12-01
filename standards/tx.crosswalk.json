@@ -1311,10 +1311,12 @@
    "to": [
     "meas.line-plots-fractional-units",
     "meas.frequency-tables-two-step",
-    "meas.stem-and-leaf-problems"
+    "meas.stem-and-leaf-problems",
+    "meas.frequency-tables-measurements",
+    "meas.frequency-tables-measurements-problems",
+    "meas.stem-and-leaf-decimals-problems"
    ],
-   "status": "partial",
-   "note": "Frequency tables and stem-and-leaf plots use whole-number data; decimal and fraction data values appear only in line plots."
+   "status": "supported"
   },
   "4.10A": {
    "to": [
@@ -1540,10 +1542,10 @@
     "meas.scaled-pictographs-bar-graphs",
     "meas.line-plots-operations",
     "meas.frequency-tables",
-    "meas.stem-and-leaf-plots"
+    "meas.stem-and-leaf-plots",
+    "meas.stem-and-leaf-decimals"
    ],
-   "status": "partial",
-   "note": "Bar graphs, frequency tables, line plots and whole-number stem-and-leaf plots are generated; stem-and-leaf plots of decimal measurements are not."
+   "status": "supported"
   },
   "5.9B": {
    "to": [

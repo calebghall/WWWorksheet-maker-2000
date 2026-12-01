@@ -220,7 +220,9 @@ const TYPE_HOME = {
   "vis.cpword": ["geom", "Space and coordinates"],
   "vis.scatter": ["geom", "Space and coordinates"],
   "vis.ftable": ["meas", "Graphs and line plots"],
-  "vis.stem": ["meas", "Graphs and line plots"]
+  "vis.stem": ["meas", "Graphs and line plots"],
+  "vis.ftabled": ["meas", "Graphs and line plots"],
+  "vis.stemd": ["meas", "Graphs and line plots"]
 };
 const WORD_IDS = ['wadd', 'wlen', 'wmul', 'wcmp', 'wstep', 'west', 'mword', 'fword6', 'cstory'];
 function typeTags(mod, d) {
