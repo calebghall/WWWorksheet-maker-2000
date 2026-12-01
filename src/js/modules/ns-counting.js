@@ -151,6 +151,40 @@ function nsxRulePat(rng, L) {
 
 const nsRulePatHtml = (p, key, x) => p.kind === 'next' ? tokHtml(p.tok, key, x) : p.kind === 'shape' ? `${p.svg}<div>Figure 5: ${x(p.ans, 3)} squares</div>` : `<div>${p.seq.join(',&ensp;')}</div><div style="white-space:normal">${opts(p.opts, p.ans, key)}</div>`;
 
+/* Input-output tables (Texas 4.5B): the term in each position follows a rule such as "multiply the position by 3, then add 2".
+   L1 multiply only, L2 multiply then add or subtract, L3 also a term far along the pattern. kind: fill the table, find the rule, far term. */
+const nsIoRule = (a, b) => `multiply by ${a}${b > 0 ? `, then add ${b}` : b < 0 ? `, then subtract ${-b}` : ''}`;
+function nsxIoTable(rng, L) {
+  const kind = pick(rng, L === 1 ? ['fill', 'rule'] : L === 2 ? ['fill', 'rule'] : ['fill', 'rule', 'far']);
+  let a, b;
+  if (L === 1) { a = pick(rng, [2, 3, 4, 5, 10]); b = 0; }
+  else {
+    a = ri(rng, L === 2 ? 2 : 3, L === 2 ? 9 : 12); b = ri(rng, 1, L === 2 ? 9 : 15);
+    if (b < a && rng() < 0.3) b = -b;
+  }
+  const term = n => a * n + b, pos = [1, 2, 3, 4, 5], terms = pos.map(term), base = { mod: 'ns', type: 'iotable', kind, a, b, pos, terms, ruleText: nsIoRule(a, b), ew: 24 };
+  if (kind === 'fill') {
+    const blanks = shuffle(rng, [0, 1, 2, 3, 4]).slice(0, L === 1 ? 2 : 3).sort((m, n) => m - n);
+    return Object.assign(base, { prompt: `Rule: ${base.ruleText}. Fill in the table.`, blanks, ans: blanks.map(i => terms[i]).join(' '), sig: `io1.${a}.${b}.${blanks}`, eh: 1.1 + 1.0 + 2.6 });
+  }
+  if (kind === 'rule') {
+    const cand = [[a, b + 1], [a, b - 1], [a + 1, b], [a - 1, b], [b > 0 ? b : a + 2, a], [a, b > 0 ? -b : b + 2]].filter(([p, q]) => p >= 1 && !(p === a && q === b) && (q >= 0 ? true : -q < p) && !(L === 1 && q !== 0));
+    const dis = shuffle(rng, [...new Map(cand.map(c => [nsIoRule(c[0], c[1]), c])).values()]).slice(0, 2).map(c => nsIoRule(c[0], c[1])), o = shuffle(rng, [base.ruleText, ...dis]);
+    return Object.assign(base, { prompt: 'What is the rule? Circle one.', opts: o, ans: base.ruleText, sig: `io2.${a}.${b}.${o.join('|')}`, eh: 1.1 + 3.6 + 1.5 * 3 + 0.4 });
+  }
+  const far = pick(rng, [8, 10, 12]);
+  return Object.assign(base, { prompt: `Rule: ${base.ruleText}. Find the term in position ${far}.`, far, blanks: [], ans: String(term(far)), sig: `io3.${a}.${b}.${far}`, eh: 1.1 + 1.0 + 2.6 });
+}
+
+const nsIoHtml = (p, key, x) => {
+  const cs = 'border:1px solid #8d99ad;padding:.02in .1in;text-align:center;min-width:.45in', hd = `${cs};background:#e8eef7`;
+  const cells = p.kind === 'far' ? p.pos.slice(0, 4) : p.pos, row = f => cells.map(i => `<td style="${cs}">${f(i)}</td>`).join('');
+  const t = `<table style="border-collapse:collapse;margin:.04in 0"><tr><th style="${hd}">Position</th>${cells.map(n => `<td style="${hd}">${n}</td>`).join('')}${p.kind === 'far' ? `<td style="${hd}">${p.far}</td>` : ''}</tr>` +
+    `<tr><th style="${hd}">Term</th>${cells.map(n => `<td style="${cs}">${p.kind === 'fill' && p.blanks.includes(n - 1) ? x(p.terms[n - 1], 1.9) : p.terms[n - 1]}</td>`).join('')}${p.kind === 'far' ? `<td style="${cs}">${x(p.ans, 2.2)}</td>` : ''}</tr></table>`;
+  if (p.kind === 'rule') return t + p.opts.map(o => `<div>${opts([o], p.ans, key)}</div>`).join('');
+  return t;
+};
+
 /* Two numerical patterns from two rules. L1 and L2: both start at 0 and the second rule adds a multiple of the first (B is k times A).
    L3 also uses equal rules with different starts (B is A plus c). kind: fill in the terms, name the relationship, write ordered pairs. */
 function nsxRule2(rng, L) {
@@ -193,7 +227,8 @@ defTypes("ns", "Counting and number lines", [
   { id: "parity", label: "Even and odd", blurb: "Circle even or odd, or pick out numbers in a list.", on: false, gen: nsParity, html: nsParityHtml },
   { id: "par20", label: "Odd and even to 20", blurb: "Pair the objects, or write an even number as two equal addends.", on: false, gen: nsxPar20, html: nsPar20Html },
   { id: "line", label: "Number lines", blurb: "Read the number the arrow shows.", on: true, gen: nsLine, html: nsLineHtml },
-{ id: "rulepat", label: "Rule patterns", blurb: "Next terms, find the rule, even or odd features, and shape patterns.", on: false, gen: nsxRulePat, html: nsRulePatHtml }
+{ id: "rulepat", label: "Rule patterns", blurb: "Next terms, find the rule, even or odd features, and shape patterns.", on: false, gen: nsxRulePat, html: nsRulePatHtml },
+{ id: "iotable", label: "Input-output tables", blurb: "Fill in a table from a rule, find the rule, or find a term far along (position times a number, then add or subtract).", on: false, gen: nsxIoTable, html: nsIoHtml }
 ,
   { id: "rule2", label: "Two rule patterns", blurb: "Two patterns from two rules: terms, how matching terms are related, and ordered pairs.", on: false, gen: nsxRule2, html: nsRule2Html },
   { id: "rule2g", label: "Graph two patterns", blurb: "Graph the ordered pairs made from the matching terms of two rule patterns.", on: false, gen: nsxRule2g, html: nsRule2gHtml }

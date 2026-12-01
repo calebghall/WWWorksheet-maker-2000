@@ -117,6 +117,8 @@ const STANDARDS = [
   { id: 'num.multi-step-word-problems', t: 'Multi-step word problems', m: 'num', num: { types: ['ns.wstep'], level: 2 } },
   { id: 'num.factors-multiples-prime-composite', t: 'Factors, multiples, prime and composite', m: 'num', num: { types: ['ns.fact', 'ns.facmodel'], level: 2 } },
   { id: 'oa.number-shape-patterns', t: 'Number and shape patterns', m: 'oa', oa: { types: ['ns.rulepat'], level: 2 } },
+  { id: 'oa.input-output-tables', t: 'Input-output tables', m: 'oa', oa: { types: ['ns.iotable'], level: 2 } },
+  { id: 'oa.input-output-tables-far-terms', t: 'Input-output tables and terms far along', m: 'oa', oa: { types: ['ns.iotable'], level: 3 } },
   { id: 'num.place-value', t: 'Place value', m: 'num', num: { types: ['ns.place', 'ns.tenx'], level: 2 } },
   { id: 'num.read-write-multi-digit-numbers', t: 'Read and write multi-digit numbers', m: 'num', num: { types: ['ns.placew'], level: 3 } },
   { id: 'num.round-multi-digit-numbers', t: 'Round multi-digit numbers', m: 'num', num: { types: ['ns.roundw'], level: 3 } },

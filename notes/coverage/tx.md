@@ -2,8 +2,8 @@
 
 Source: Texas Essential Knowledge and Skills for Mathematics (2012), imported from the Common Standards Project. 242 standards.
 
-- Supported: 212
-- Partial: 30
+- Supported: 213
+- Partial: 29
 - Gap: 0
 
 Supported and Partial standards build a worksheet from the Texas standard panel of the worksheet maker (standards/tx.crosswalk.json maps each standard to its presets). Partial rows list what differs from the standard. Gaps by grade: none.
@@ -215,7 +215,7 @@ Supported and Partial standards build a worksheet from the Texas standard panel 
 | 4.4G | round to the nearest 10, 100, or 1,000 or use compatible numbers to estimate solutions involving whole numbers | Partial | Number Sense: Round multi-digit numbers and Two-step word problems. Rounding to any place and estimate-and-solve stories are generated; compatible numbers are not. |
 | 4.4H | solve with fluency one- and two-step problems involving multiplication and division, including... | Supported | Number Sense: Multi-step word problems. |
 | 4.5A | represent multi-step problems involving the four operations with whole numbers using strip diagrams and... | Supported | Number Sense: Multi-step word problems. |
-| 4.5B | represent problems using an input-output table and numerical expressions to generate a number pattern that... | Partial | Operations and Algebraic Thinking: Number and shape patterns. Number patterns from a rule are generated; input-output tables are not. |
+| 4.5B | represent problems using an input-output table and numerical expressions to generate a number pattern that... | Supported | Operations and Algebraic Thinking: Number and shape patterns and Input-output tables and Input-output tables and terms far along. |
 | 4.5C | use models to determine the formulas for the perimeter of a rectangle (l + w + l + w or 2l + 2w),... | Supported | Geometry, Area and Volume: Area and perimeter of rectangles and Perimeter. |
 | 4.5D | solve problems related to perimeter and area of rectangles where dimensions are whole numbers | Supported | Geometry, Area and Volume: Area and perimeter of rectangles. |
 | 4.6A | identify points, lines, line segments, rays, angles, and perpendicular and parallel lines | Supported | Geometry, Area and Volume: Points, lines, segments, rays and angles. |

@@ -107,6 +107,7 @@ const TYPE_HOME = {
   "vis.mchart": ["oa", "Patterns and charts"],
   "vis.ptable": ["oa", "Patterns and charts"],
   "ns.rulepat": ["oa", "Patterns and charts"],
+  "ns.iotable": ["oa", "Patterns and charts"],
   "ns.rule2": ["oa", "Patterns and charts"],
   "ns.rule2g": ["oa", "Patterns and charts"],
   "vis.part": ["fdp", "Visual models and number lines"],

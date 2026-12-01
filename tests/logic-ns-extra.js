@@ -4,7 +4,7 @@ const html=fs.readFileSync(path.join(__dirname,'..','WWWorksheet-maker-2000.html
 const js=html.split('<script>')[1].split('</script>')[0].split('/*==DOM==*/')[0];
 const ctx={Math,console,globalThis:null};ctx.globalThis=ctx;vm.createContext(ctx);vm.runInContext(js,ctx);
 const SP=ctx.__SP,E=x=>vm.runInContext(x,ctx),bad=[];let n=0;
-const TYPES=['ordsm','placew','roundw','fdec','tenx','rulepat','facmodel','convm','convs','rectf','mword','lineplot'];
+const TYPES=['ordsm','placew','roundw','fdec','tenx','rulepat','facmodel','convm','convs','iotable','rectf','mword','lineplot'];
 const num=s=>Number(String(s).replace(/,/g,'')),cn=v=>v>=1000?String(v).replace(/\B(?=(\d{3})+(?!\d))/g,','):String(v);
 const ev=e=>Function('"use strict";return ('+e.replace(/,/g,'').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-')+')')();
 const PL=['ones','tens','hundreds','thousands','ten thousands','hundred thousands'],UN={ten:10,hundred:100,thousand:1000,'ten thousand':10000,'hundred thousand':100000};
@@ -50,6 +50,15 @@ function chk(p,id,L){n++;const e=m=>bad.push(`${id} L${L}: ${m} ${JSON.stringify
   if(p.kind==='mix'&&L!==3)e('mix level');break;}
  case 'convs':{const row=E('NS_CONV').find(r=>r[0]===p.big&&r[1]===p.small);if(!row){e('pair');break;}const f=row[2];
   if(+p.ans<2||num(p.amt)!==+p.ans*f||p.ans!==String(num(p.amt)/f))e('amount');break;}
+ case 'iotable':{const pr=t=>{const m=t.match(/^multiply by (\d+)(?:, then (add|subtract) (\d+))?$/);return m?[+m[1],m[2]?(m[2]==='add'?1:-1)*+m[3]:0]:null;};
+  const r=pr(p.ruleText);if(!r||r[0]!==p.a||r[1]!==p.b){e('rule text');break;}
+  const f=(q,n)=>q[0]*n+q[1];if(p.pos.join()!=='1,2,3,4,5'||p.terms.join()!==p.pos.map(n=>f(r,n)).join()||p.terms.some(v=>v<1))e('terms');
+  if(L===1&&p.b!==0)e('L1 b');if(L>1&&p.b===0)e('b zero');if(p.kind==='far'&&L!==3)e('far level');
+  if(p.kind==='fill'&&(p.ans!==p.blanks.map(i=>p.terms[i]).join(' ')||p.blanks.length!==(L===1?2:3)||!p.prompt.includes(p.ruleText)))e('fill');
+  if(p.kind==='far'&&(p.ans!==String(f(r,p.far))||!p.prompt.includes('position '+p.far)))e('far');
+  if(p.kind==='rule'){if(p.opts.length!==3||new Set(p.opts).size!==3||!p.opts.includes(p.ans)||p.ans!==p.ruleText)e('opts');
+   for(const o of p.opts){const q=pr(o);if(!q){e('opt text '+o);continue;}const fits=p.pos.every(n=>f(q,n)===p.terms[n-1]);if(fits!==(o===p.ans))e('fit '+o);}}
+  break;}
  case 'rectf':{const A=p.l*p.w,P=2*(p.l+p.w);if(p.l<=p.w||p.w<2)e('sides');if(ev(p.eq)!==+p.ans)e('eq');
   if(p.kind==='area'&&+p.ans!==A)e('area');if(p.kind==='perim'&&+p.ans!==P)e('perim');
   if(p.kind==='unkA'&&(!p.text.includes(`area of ${A} `)||![p.l,p.w].includes(+p.ans)))e('unkA');if(p.kind==='unkP'&&(!p.text.includes(`perimeter of ${P} `)||![p.l,p.w].includes(+p.ans)))e('unkP');

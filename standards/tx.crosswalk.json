@@ -1208,10 +1208,11 @@
   },
   "4.5B": {
    "to": [
-    "oa.number-shape-patterns"
+    "oa.number-shape-patterns",
+    "oa.input-output-tables",
+    "oa.input-output-tables-far-terms"
    ],
-   "status": "partial",
-   "note": "Number patterns from a rule are generated; input-output tables are not."
+   "status": "supported"
   },
   "4.5C": {
    "to": [
